@@ -1,0 +1,27 @@
+@startuml
+' ซ่อน method/field ที่เราไม่ได้กำหนดเอง
+hide empty members
+
+' นี่คือ Class แม่ (Parent Class) ของ Django
+class "models.Model" as Model {
+    + objects
+    + save()
+    + delete()
+}
+
+' นี่คือ Class ลูก (Child Class) ของเรา
+' เครื่องหมาย "extends" คือการ Inheritance
+class Task extends Model {
+    ' Fields (Attributes) ที่เราสร้าง'
+    + title : CharField
+    + description : TextField
+    + deadline : DateTimeField
+    + completed : BooleanField
+    + created_at : DateTimeField
+
+    ' Methods ที่เราเขียนทับ (Polymorphism)'
+    --
+    + __str__() : string
+}
+
+@enduml
